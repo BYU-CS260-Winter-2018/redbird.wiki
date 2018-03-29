@@ -1108,4 +1108,6 @@ Here are some screenshots:
 
 ![Home Page](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/images/redbird-home.png)
 
+***
+
 ![Feed](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/images/redbird-feed.png)
