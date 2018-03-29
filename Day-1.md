@@ -1106,6 +1106,7 @@ We have built a front end that includes:
 
 Here are some screenshots:
 
+
 ![Home Page](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/images/redbird-home.png)
 
 ***
