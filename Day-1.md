@@ -14,7 +14,7 @@ directly store a user's password in the database. That is a really bad idea!  If
 database, they would have all of our users' passwords, and people often use the same password at
 many sites.
 
-Instead, we will store a hash of the password and a salt (additinal random data).
+Instead, we will store a hash of the password and a salt (additional random data).
 For a good explanation of why we salt and hash passwords, see:
 [Salted Password Hashing - Doing it Right](https://crackstation.net/hashing-security.htm).
 
@@ -1106,3 +1106,6 @@ We have built a front end that includes:
 
 Here are some screenshots:
 
+![Home Page](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/images/redbird-home.png)
+
+![Feed](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/images/redbird-feed.png)
