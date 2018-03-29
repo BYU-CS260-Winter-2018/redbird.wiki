@@ -1,5 +1,3 @@
-# Day 1
-
 For Day 1, we will setup a basic application that includes:
 
 * registering for an account
