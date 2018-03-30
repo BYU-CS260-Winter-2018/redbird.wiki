@@ -66,7 +66,7 @@ all requests starting with `/api`.
 
 ## Create a database
 
-We need to create a database for our app to use. We'll call it `tickets`.
+We need to create a database for our app to use. We'll call it `redbird`.
 
 ### Linux or Mac OS
 
