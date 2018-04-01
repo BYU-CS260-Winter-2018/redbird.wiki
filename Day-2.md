@@ -468,5 +468,56 @@ node data/addTweets.js
 
 You can now try searching over this data. Hint, use the keyword "javascript".
 
-## Linkify
+# Linkify
+
+Now that we have search, we would like to be able to automatically link hash tags to search. We can also automatically
+convert URLs into links.
+
+To do this, we need to add some supporting Javascript libraries.
+
+# HTML escaping
+
+Download this file for HTML escaping and put it in `src/components/htmlEscape.js`:
+
+[htmlEscape.js]()
+
+# Linkify
+
+Download this file for converting URLs and hashtags into links and put it in `src/components/linkify.js`:
+
+[linkify.js]()
+
+# FeedList.vue
+
+Modify the Feedlist component. First, change the way tweets are displayed so that they are formatted with a function:
+
+```
+   <div>
+     <div v-for="item in feed" class="item">
+       <p class="idline"><span class="user">{{item.name}}</span><span class="handle">@{{item.username}}</span><span class="time">{{item.created | since}}</span></p>
+-      <p class="tweet">{{item.tweet}}</p>
++      <p v-html="formatTweet(item.tweet)" class="tweet"></p>
+     </div>
+   </div>
+ </template>
+```
+
+We need to import the library:
+
+```
+ import moment from 'moment';
++ import linkify from './linkify.js';
+  export default {
+```
+
+And define a method to call the linkify function:
+```
++   methods: {
++     formatTweet: function(text) {
++       return linkify(text, {
++         defaultProtocol: 'https'
++       });
++     },
++   },
+```
 
