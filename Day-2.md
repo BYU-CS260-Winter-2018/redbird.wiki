@@ -87,6 +87,7 @@ Our next step is to setup the store to query the REST API. Update `store.js` wit
 +       console.log("doSearch failed:",err);
 +      });
 +    },
+```
 
 # Front end changes
 
