@@ -397,11 +397,27 @@ to create a tweet for this user ID. We'll add that later.
 
 # Write the Client
 
-We'll now write a client that uses Vue. We'll do this one with the webpack template:
+We'll now write a client that uses Vue.
+
+## Setting up Vuex
+
+You need to edit `src/main.js` to add the following:
 
 ```
-vue init webpack redbird
-cd redbird
+import Vue from 'vue'
+import App from './App'
+import router from './router'
+import store from './store';
+
+Vue.config.productionTip = false
+
+/* eslint-disable no-new */
+new Vue({
+  el: '#app',
+  router,
+  store,
+  render: h => h(App)
+})
 ```
 
 While you're editing code, you can start the back end:
