@@ -596,13 +596,13 @@ We need to scan tweets for hashtags and URLs and then turn these into links. Bec
 
 Download this file for HTML escaping and put it in `src/components/htmlEscape.js`:
 
-[htmlEscape.js]()
+[htmlEscape.js](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/src/components/htmlEscape.js)
 
 ## Linkify
 
 Download this file for converting URLs and hashtags into links and put it in `src/components/linkify.js`:
 
-[linkify.js]()
+[linkify.js](https://github.com/BYU-CS260-Winter-2018/redbird/blob/master/src/components/linkify.js)
 
 ## FeedList.vue
 
