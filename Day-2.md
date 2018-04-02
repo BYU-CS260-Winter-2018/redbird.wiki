@@ -468,28 +468,144 @@ node data/addTweets.js
 
 You can now try searching over this data. Hint, use the keyword "javascript".
 
-# Linkify
+# Hashtags
 
 Now that we have search, we would like to be able to automatically link hash tags to search. We can also automatically
 convert URLs into links.
 
-To do this, we need to add some supporting Javascript libraries.
+## server.js
 
-# HTML escaping
+Searching on hashtags needs a different SQL query. So we'll provide a new REST API endpoint in `server.js`, using the
+URL `/api/tweets/hash/`:
+
+
+```
+app.get('/api/tweets/hash/:hashtag', (req, res) => {
+  let offset = 0;
+  if (req.query.offset)
+    offset = parseInt(req.query.offset);
+  let limit = 50;
+  if (req.query.limit)
+    limit = parseInt(req.query.limit);
+  knex('users').join('tweets','users.id','tweets.user_id')
+    .whereRaw("tweet REGEXP '^#" + req.params.hashtag + "' OR tweet REGEXP ' #" + req.params.hashtag + "'")
+    .orderBy('created','desc')
+    .limit(limit)
+    .offset(offset)
+    .select('tweet','username','name','created').then(tweets => {
+      res.status(200).json({tweets:tweets});
+    }).catch(error => {
+      res.status(500).json({ error });
+    });
+});
+```
+
+Notice that for searching on hashtags we need to use regular expressions to be sure the pound symbol
+is at the start of the word. 
+
+## store.js
+
+Next we need to create an action in the store to search this endpoint. Add a new method in `src/store.js`:
+
+```
+    doHashTagSearch(context,hashtag) {
+      axios.get("/api/tweets/hash/" + hashtag).then(response => {
+	context.commit('setFeed',response.data.tweets);
+      }).catch(err => {
+	console.log("doHashTagSearch failed:",err);
+      });
+    }
+```
+
+## Hashtag.vue
+
+Then we need to create a new component in `src/components/HashTag.vue`. This component is very similar
+to `UserFeed.vue`. Here is the template, which just shows the header for the search results, and then uses
+`FeedList.vue` to show the search results:
+
+```
+<template>
+  <div class="feed">
+    <h1>Hashtag Results</h1>
+    <p>Searched for #{{hashtag}}</p>
+    <feed-list/>
+  </div>
+</template>
+```
+
+Here is the JavaScript:
+
+```
+<script>
+ import FeedList from './FeedList';
+ export default {
+   name: 'HashTag',
+   components: { FeedList },
+   created: function() {
+     this.$store.dispatch('doHashTagSearch',this.$route.params.hashtag);
+   },
+   computed: {
+     hashtag: function() {
+       return this.$route.params.hashtag;
+     }
+   },
+   watch: {
+     '$route.params.hashtag'() {
+       this.$store.dispatch('doHashTagSearch',this.$route.params.hashtag);
+     }
+   },
+ }
+</script>
+```
+
+We dispatch to the store when we create the component or if the hashtag search changes. We use a
+computed function to make the hashtag available to the template.
+
+## Routing
+
+We need to add a new routing endpoint to handle this component. Update `src/router/index.js`:
+
+```
+import Vue from 'vue'
+ import Router from 'vue-router'
+ import HomePage from '@/components/HomePage'
+ import SearchResults from '@/components/SearchResults'
++import HashTag from '@/components/HashTag'
+ 
+ Vue.use(Router)
+```
+
+and
+
+```
+       name: 'SearchResults',
+       component: SearchResults
+     },
++    {
++      path: '/hashtag/:hashtag',
++      name: 'HashTag',
++      component: HashTag
++    },
++
+```
+
+## HTML escaping
+
+We need to scan tweets for hashtags and URLs and then turn these into links. Because of this, we need to be sure not to allow *other* HTML inside of tweets (e.g. loading a malicious script). To prevent this, we use HTML escaping.
 
 Download this file for HTML escaping and put it in `src/components/htmlEscape.js`:
 
 [htmlEscape.js]()
 
-# Linkify
+## Linkify
 
 Download this file for converting URLs and hashtags into links and put it in `src/components/linkify.js`:
 
 [linkify.js]()
 
-# FeedList.vue
+## FeedList.vue
 
-Modify the Feedlist component. First, change the way tweets are displayed so that they are formatted with a function:
+Now we need to call these functions whenever we show a tweet. Because we refactored our code, this is fairly easy to do. Modify the FeedList component. First, change the way tweets are displayed so that they are formatted with a function:
 
 ```
    <div>
@@ -521,3 +637,4 @@ And define a method to call the linkify function:
 +   },
 ```
 
+You should now be able to search based on hash tags.
