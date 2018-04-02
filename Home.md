@@ -1,4 +1,6 @@
 We are building a Twitter clone using Vue, Vue Router, and Vuex on the back end (plus a few assorted helper libraries), and Node, Express, and knex on the back end.
 
 * [Day 1](https://github.com/BYU-CS260-Winter-2018/redbird/wiki/Day-1)
+* [Day 1](https://github.com/BYU-CS260-Winter-2018/redbird/wiki/Day-2)
+
 
