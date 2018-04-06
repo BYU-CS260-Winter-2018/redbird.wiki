@@ -525,7 +525,7 @@ Next we need to create an action in the store to search this endpoint. Add a new
     }
 ```
 
-## Hashtag.vue
+## HashTag.vue
 
 Then we need to create a new component in `src/components/HashTag.vue`. This component is very similar
 to `UserFeed.vue`. Here is the template, which just shows the header for the search results, and then uses
