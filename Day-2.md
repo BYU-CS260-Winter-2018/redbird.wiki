@@ -469,6 +469,9 @@ node data/addTweets.js
 
 You can now try searching over this data. Hint, use the keyword "javascript".
 
+You can also login as any of these test users. Just add `@test.com` to their username and use `test` as the password.
+For example, you can login as `monicalent@test.com` with the password `test`.
+
 # Hashtags
 
 Now that we have search, we would like to be able to automatically link hash tags to search. We can also automatically
