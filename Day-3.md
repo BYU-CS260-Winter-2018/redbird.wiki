@@ -220,6 +220,7 @@ Here is the computed property change:
       keywords: function() {
         return this.$route.query.keywords;
       }
+```
 
 ## Refactor HashTag.vue and UserFeed.vue
 
