@@ -372,6 +372,7 @@ Here is the JavaScript:
  import FeedList from './FeedList';
  export default {
    name: 'UserFeed',
+   components: { FeedList },
    data () {
      return {
        text: '',
