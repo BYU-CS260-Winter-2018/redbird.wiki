@@ -597,6 +597,16 @@ and
 +
 ```
 
+While we are in the router, also add this:
+
+```
+ export default new Router({
++  mode: 'history',
+   routes: [
+```
+
+This tells the Vue Router not to use the "#" at the start of routes, like it normally does.
+
 ## HTML escaping
 
 We need to scan tweets for hashtags and URLs and then turn these into links. Because of this, we need to be sure not to allow *other* HTML inside of tweets (e.g. loading a malicious script). To prevent this, we use HTML escaping.
