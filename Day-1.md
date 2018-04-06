@@ -238,7 +238,7 @@ app.post('/api/login', (req, res) => {
     return [bcrypt.compare(req.body.password, user.hash),user];
   }).spread((result,user) => {
     if (result)
-      res.status(200).json({user:user});
+      res.status(200).json({user:{username:user.username,name:user.name,id:user.id}});
     else
       res.status(403).send("Invalid credentials");
     return;
@@ -300,7 +300,7 @@ app.post('/api/users', (req, res) => {
     return knex('users').insert({email: req.body.email, hash: hash, username:req.body.username,
 				 name:req.body.name, role: 'user'});
   }).then(ids => {
-    return knex('users').where('id',ids[0]).first();
+    return knex('users').where('id',ids[0]).first().select('username','name','id');
   }).then(user => {
     res.status(200).json({user:user});
     return;
