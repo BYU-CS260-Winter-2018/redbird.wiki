@@ -537,7 +537,7 @@ We also need an action to get a list of people who are following you:
 	console.log("following failed:",err);
       });
     },
-
+```
 
 Next, add an action to follow someone:
 
