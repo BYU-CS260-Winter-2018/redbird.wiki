@@ -189,7 +189,7 @@ And we need to add a method to do the search:
 ```
     methods: {
 +     search: function() {
-+       this.$router.push({ path: 'search', query: { keywords: this.keywords }})
++       this.$router.push({ path: '/search', query: { keywords: this.keywords }})
 +       this.keywords = '';
 +     },
 ```
