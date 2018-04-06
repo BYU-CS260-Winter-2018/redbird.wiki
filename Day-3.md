@@ -1,3 +1,5 @@
+For Day 3, we will add add the ability to follow users and display their tweets in your feed.
+
 # Viewing Users
 
 To be able to follow a user, we need to be able to view the user's page. We'll modify the server to
