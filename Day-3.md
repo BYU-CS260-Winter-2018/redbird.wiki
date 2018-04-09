@@ -322,7 +322,7 @@ npx knex migrate:latest
 
 ## REST API
 
-We will edit `src/server.js` to add REST API endpoints for following people.  First, we need an
+We will edit `server.js` to add REST API endpoints for following people.  First, we need an
 endpoint to follow someone:
 
 ```
