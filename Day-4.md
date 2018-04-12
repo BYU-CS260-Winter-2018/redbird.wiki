@@ -307,7 +307,6 @@ and the `unfollow` action:
 To make this work when we refresh the page, we need to do one more thing. Modify `src/store.js` to add an `initalize` action:
 
 ```
-```
 +    // Initialize //
 +    initialize(context) {
 +      let token = localStorage.getItem('token');
