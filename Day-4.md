@@ -176,7 +176,17 @@ is enough to show you how tokens work. We'll copy this token to the VueX store e
 
 ## Modifying the store
 
-To modify the store, we're going to change the `loggedIn` boolean to instead keep track of the token.
+We first need to add a plain function to `src/store.js`. This should be located at the top of the file. This function, called `getAuthHeader`, will return the header we need to send to the server when we use a REST endpoint that requires us to be authorized. It will get the token we need to send to the server from localStorage.
+
+```
+  Vue.use(Vuex);
+  
++ const getAuthHeader = () => {
++   return { headers: {'Authorization': localStorage.getItem('token')}};
++ }
+```
+
+Then we need to modify the store. We're going to change the `loggedIn` boolean to instead keep track of the token.
 We store it here so that the VueX store will notice changes and update the app when it is modified.
 
 ```
@@ -191,8 +201,7 @@ We store it here so that the VueX store will notice changes and update the app w
 ```
 
 This means we also need a getter for the token, and we are going to provide a new getter for checking
-whether the user is logged in. We'll also write a `getAuthHeader` function to return the header we need
-to send to the server when we use a REST endpoint that requires us to be authorized. We'll always take
+whether the user is logged in. We'll always take
 the token from localStorage, rather than the store, because we need this to work when we refresh the page
 as well (refreshing the page causes us to lose the VueX store state).
 
@@ -201,9 +210,6 @@ as well (refreshing the page causes us to lose the VueX store state).
      user: state => state.user,
 -    loggedIn: state => state.loggedIn,
 +    getToken: state => state.token,
-+    getAuthHeader: state => {
-+      return { headers: {'Authorization': localStorage.getItem('token')}};
-+    },
 +    loggedIn: state => {
 +      if (state.token === '')
 +       return false;
@@ -281,7 +287,7 @@ authorization header. We do this for the `addTweet` action:
 ```
      addTweet(context,tweet) {
 -      axios.post("/api/users/" + context.state.user.id + "/tweets",tweet).then(response => {
-+      axios.post("/api/users/" + context.state.user.id + "/tweets",tweet,context.getters.getAuthHeader).then(response => {
++      axios.post("/api/users/" + context.state.user.id + "/tweets",tweet,getAuthHeader()).then(response => {
 ```
 
 We also do it for the `follow action`:
@@ -289,7 +295,7 @@ We also do it for the `follow action`:
 ```
     follow(context,user) {
 -      return axios.post("/api/users/" + context.state.user.id + "/follow",user).then(response => {
-+      return axios.post("/api/users/" + context.state.user.id + "/follow",user,context.getters.getAuthHeader).then(response => {
++      return axios.post("/api/users/" + context.state.user.id + "/follow",user,getAuthHeader()).then(response => {
         context.dispatch('getFollowing');
 ```
 
@@ -299,7 +305,7 @@ and the `unfollow` action:
      // unfollow someone, must supply {id: id} of user you want to unfollow
      unfollow(context,user) {
 -      return axios.delete("/api/users/" + context.state.user.id + "/follow/" + user.id).then(response => {
-+      return axios.delete("/api/users/" + context.state.user.id + "/follow/" + user.id,context.getters.getAuthHeader).then(response => {
++      return axios.delete("/api/users/" + context.state.user.id + "/follow/" + user.id,getAuthHeader()).then(response => {
 ```
 
 ## Refresh
@@ -312,7 +318,7 @@ To make this work when we refresh the page, we need to do one more thing. Modify
 +      let token = localStorage.getItem('token');
 +      if(token) {
 +       // see if we can use the token to get my user account
-+       axios.get("/api/me",context.getters.getAuthHeader).then(response => {
++       axios.get("/api/me",getAuthHeader()).then(response => {
 +         context.commit('setToken',token);
 +         context.commit('setUser',response.data.user);
 +       }).catch(err => {
