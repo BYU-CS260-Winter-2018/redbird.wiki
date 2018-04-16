@@ -480,6 +480,8 @@ modify the store to include some new data:
      feed: [],
 +    following: [],
 +    followers: [],
++    followingView: [],
++    followersView: [],
 ```
 
 These will store the people the logged in user is following, along with who is following that person.
@@ -497,6 +499,8 @@ Now add these getters:
          return val;
       },false);
     },
+    followingView: state => state.followingView,
+    followersView: state => state.followersView,
 ```
 
 Notice that we can use the list of people the logged in user is following to check whether they are following
@@ -511,6 +515,12 @@ We also need some mutations:
     setFollowers (state, followers) {
       state.followers = followers;
     },
+    setFollowingView (state, following) {
+      state.followingView = following;
+    },
+    setFollowersView (state, followers) {
+      state.followersView = followers;
+    },    
 ```
 
 We need an action to get a list of people you are following:
@@ -537,6 +547,27 @@ We also need an action to get a list of people who are following you:
 	console.log("following failed:",err);
       });
     },
+```
+
+We need similar actions for getting the followers of someone else you are viewing:
+
+```
+    // get list of people you are following
+    getFollowingView(context,user) {
+      return axios.get("/api/users/" + user.id + "/follow").then(response => {
+	context.commit('setFollowingView',response.data.users);	
+      }).catch(err => {
+	console.log("following failed:",err);
+      });
+    },
+    // get list of people who are following you
+    getFollowersView(context,user) {
+      return axios.get("/api/users/" + user.id + "/followers").then(response => {
+	context.commit('setFollowersView',response.data.users);
+      }).catch(err => {
+	console.log("following failed:",err);
+      });
+    },    
 ```
 
 Next, add an action to follow someone:
