@@ -245,6 +245,27 @@ You should see it running if you list it:
 ```
 forever list
 ```
+# Image uploads
+
+I had to make two small changes to `server.js` to get server uploads working. When running on Digital Ocean, I upload files to `/var/www/html/static/uploads`.  So I made this change:
+
+```
+const storage = multer.diskStorage({
+   destination: (req, file, cb) => {
+-    cb(null, 'static/uploads')
++    cb(null, '/var/www/html/static/uploads')
+   },
+```
+
+I also had to change the upload path:
+
+```
+   // check for an image
+   let path = ''
+   if (req.file)
+-    path = req.file.path;
++    path = "/static/uploads/" + req.file.filename;
+```
 
 # Visit the website
 
